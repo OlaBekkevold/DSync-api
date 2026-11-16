@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3050:3000"
+    volumes:
+      - savedata:/data/saves
+
+volumes:
+  savedata:

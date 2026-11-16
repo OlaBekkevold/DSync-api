@@ -2,3 +2,6 @@
 savServer/node_modules/
 .idea
 saves
+savServer/test.ts
+savServer/.env
+savServer/.dockerignore
