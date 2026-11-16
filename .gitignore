@@ -4,4 +4,3 @@ savServer/node_modules/
 saves
 savServer/test.ts
 savServer/.env
-savServer/.dockerignore

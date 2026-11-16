@@ -2,7 +2,6 @@ import { Hono } from 'hono'
 import { readdir } from "node:fs/promises";
 import path = require('path');
 import { HTTPException } from 'hono/http-exception'
-import { getRouterName, showRoutes } from 'hono/dev'
 
 const app = new Hono()
 
@@ -18,9 +17,8 @@ app.get("/saves", async (c) => {
 })
 
 app.get("/download/:save", async (c) => {
-  const save = c.req.param("save")
+  const save = path.basename(c.req.param("save"))
   const file = Bun.file(`${SAVEDIR}/${save}`)
-  console.log(getRouterName(app))
 
   if (!await file.exists()) {
     throw new HTTPException(404, { message: "File not found"})
@@ -43,8 +41,7 @@ app.post("/upload", async (c) => {
 })
 
 app.delete("/delete/:save", async (c) => {
-  console.log(getRouterName(app))
-  const save = c.req.param("save");
+  const save = path.basename(c.req.param("save"));
   const file = Bun.file(`${SAVEDIR}/${save}`);
 
 
