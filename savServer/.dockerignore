@@ -1,0 +1,4 @@
+test.ts
+*.md
+node_modules
+.env

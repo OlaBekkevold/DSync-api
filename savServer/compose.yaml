@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "3050:3000"
+    volumes:
+      - savedata:/data/saves
+
+volumes:
+  savedata:
