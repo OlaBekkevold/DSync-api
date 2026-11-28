@@ -1,5 +1,5 @@
 FROM oven/bun:1-alpine
-
+LABEL org.opencontainers.image.source=https://github.com/olabekkevold/dsync-api
 WORKDIR /app
 
 # Create the non-root user and the save directory it owns, so a fresh
